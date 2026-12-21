@@ -5,7 +5,7 @@ app = FastAPI()
 
 @app.get("/")
 def home():
-    return {"Hello I am here"}
+    return {"message":"Hello I am here"}
 
 def get_data():
     with open("students.json","r") as file:
@@ -79,8 +79,28 @@ def student_sort(
 
     sorted_student = sorted(students,key=lambda s:s[sorted_by] , reverse=reverse)
     return sorted_student
-    
 
+@app.get("/paginate")
+def pagination(
+    page:int = Query(1, ge=1 ,description="Enter page Number like 1 or 2 "),
+    limit:int = Query(2,ge=1 , le= 100, description="Enter the limit means how many records do you want",examples=["2,4,10"])):
+    load_data = get_data()
 
+    students = []
 
-    
+    for student_id,info in load_data.items():
+        info["id"] = student_id
+        students.append(info)
+
+    start = (page-1) * limit
+    end = start + limit
+
+    page_student = students[start : end]
+    total_students = len(students)
+
+    return {
+        "page":page,
+        "limit":limit,
+        "total_students":total_students,
+        "page_data":page_student
+    }
