@@ -51,3 +51,17 @@ def password(password:Password):
         "message":"password",
         "pass":password.password
     }
+
+
+class profile(BaseModel):
+    name:str
+    age:int
+    marks:float
+
+p = profile(
+    name="Vishal",
+    age = 19,
+    marks =20.0
+)
+
+print(p.model_dump())
