@@ -1,9 +1,18 @@
 from fastapi import FastAPI,HTTPException,Path
 from pydantic import BaseModel,EmailStr,Field
 from typing import Annotated
+from fastapi.middleware.cors import CORSMiddleware
 import json
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_headers=["*"],
+    allow_methods=["*"]
+)
 
 Age = Annotated[
     int,Field(gt=0,lt=100)
@@ -22,11 +31,11 @@ class Student(BaseModel):
     email:EmailStr
 
 class StudentUpdate(BaseModel):
-    name:str
-    age:Age
-    course:str
-    marks:Marks
-    email:EmailStr
+    name:str |None =  None
+    age:Age | None =  None
+    course:str | None = None
+    marks:Marks | None =  None
+    email:EmailStr | None = None
 
 
 
@@ -52,7 +61,7 @@ def home():
 def create(student : Student ):
     data = load_data()
 
-    if id in data:
+    if student.id in data:
         raise HTTPException(
             status_code= 409,
             detail="ID Already Exists"

@@ -1,11 +1,4 @@
 {
-    "S002": {
-        "name": "Diya Patel",
-        "age": 21,
-        "email": "diya.patel@example.com",
-        "course": "Data Science",
-        "marks": 85
-    },
     "S003": {
         "name": "Rohan Verma",
         "age": 19,
@@ -47,5 +40,12 @@
         "course": "MCA",
         "marks": 10,
         "email": "user@example.com"
+    },
+    "S0011": {
+        "name": "Vish labs",
+        "age": 77,
+        "course": "mca",
+        "marks": 89,
+        "email": "vishal47468@gmail.com"
     }
 }

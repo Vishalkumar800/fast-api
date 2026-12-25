@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header><span>STUDENT / ADMIN</span>
+        <h1>Student management</h1>
+        <p>Manage student records from your FastAPI backend.</p>
+    </header>
+    <main>
+        <section class="stats">
+            <article>Total students<strong id="total">—</strong></article>
+            <article>Average marks<strong id="average">—</strong></article>
+            <article>Highest marks<strong id="highest">—</strong></article>
+        </section>
+        <section class="panel">
+            <h2 id="formTitle">Add student</h2>
+            <form id="studentForm"><label>Student ID<input name="id" placeholder="S001" required></label><label>Full
+                    name<input name="name" required></label><label>Age<input name="age" type="number" min="1" max="99"
+                        required></label><label>Course<input name="course" required></label><label>Marks<input
+                        name="marks" type="number" min="0" max="100" required></label><label>Email<input name="email"
+                        type="email" required></label>
+                <div class="actions"><button type="submit" id="submit">Add student</button><button type="button"
+                        id="cancel" class="secondary" hidden>Cancel edit</button></div>
+            </form>
+            <p id="message" role="status"></p>
+        </section>
+        <section class="panel">
+            <div class="toolbar">
+                <h2>Student records</h2><input id="search" placeholder="Search ID or name"
+                    aria-label="Search students"><button id="refresh" class="secondary">Refresh</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Course</th>
+                            <th>Marks</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+            <p id="empty" hidden>No matching students.</p>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
